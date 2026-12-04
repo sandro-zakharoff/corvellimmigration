@@ -5,7 +5,7 @@ import express from "express";
 import { createCareersRouter } from "../server/careersRoute.js";
 
 test("careers endpoint responds from server time and never caches an obsolete date", async () => {
-    let now = "2026-09-26T23:59:59.999Z";
+    let now = "2026-12-16T23:59:59.999Z";
     const app = express();
     app.use("/api/careers/date", createCareersRouter({ now: () => new Date(now) }));
     const server = app.listen(0, "127.0.0.1");
@@ -17,16 +17,16 @@ test("careers endpoint responds from server time and never caches an obsolete da
         assert.equal(before.status, 200);
         assert.equal(before.headers.get("cache-control"), "no-store");
         assert.deepEqual(await before.json(), {
-            updatedAt: "2026-09-12",
-            nextUpdateAt: "2026-09-27T00:00:00.000Z",
+            updatedAt: "2026-12-02",
+            nextUpdateAt: "2026-12-17T00:00:00.000Z",
             serverTime: now
         });
 
-        now = "2026-09-27T00:00:00.000Z";
+        now = "2026-12-17T00:00:00.000Z";
         const after = await fetch(url);
         assert.deepEqual(await after.json(), {
-            updatedAt: "2026-09-27",
-            nextUpdateAt: "2026-10-12T00:00:00.000Z",
+            updatedAt: "2026-12-17",
+            nextUpdateAt: "2027-01-01T00:00:00.000Z",
             serverTime: now
         });
     } finally {

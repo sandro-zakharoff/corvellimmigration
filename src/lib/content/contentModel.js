@@ -266,9 +266,18 @@ function validateBlockData(block, definition, path) {
             validateArray(role.details, `${location}.details`, validateRichText);
             requireObject(role.overview, `${location}.overview`);
 
-            for (const field of ["responsibilities", "requirements", "offer"]) {
+            for (const field of ["responsibilities", "requirements"]) {
                 requireObject(role[field], `${location}.${field}`);
                 validateArray(role[field].items, `${location}.${field}.items`, validateRichText);
+            }
+
+            if (role.offer !== undefined && role.offer !== null) {
+                requireObject(role.offer, `${location}.offer`);
+                validateArray(role.offer.items, `${location}.offer.items`, validateRichText);
+            }
+
+            if (role.worksite !== undefined && role.worksite !== null) {
+                requireObject(role.worksite, `${location}.worksite`);
             }
 
             requireObject(role.application, `${location}.application`);

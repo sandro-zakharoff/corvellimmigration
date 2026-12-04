@@ -43,14 +43,27 @@ function CareerRoleCard({ role, postedLabel, postedDate }) {
                     <h4 className="career-role-card__section-title"><RichText value={role.requirements.title} /></h4>
                     <CareerRoleList items={role.requirements.items} />
                 </section>
-                <section className="career-role-card__section">
-                    <h4 className="career-role-card__section-title"><RichText value={role.offer.title} /></h4>
-                    <CareerRoleList items={role.offer.items} />
+                {role.offer && (
+                    <section className="career-role-card__section">
+                        <h4 className="career-role-card__section-title"><RichText value={role.offer.title} /></h4>
+                        <CareerRoleList items={role.offer.items} />
+                    </section>
+                )}
+                {role.worksite && (
+                    <section className="career-role-card__section">
+                        <h4 className="career-role-card__section-title"><RichText value={role.worksite.title} /></h4>
+                        <TextBlock className="career-role-card__worksite"><RichText value={role.worksite.description} /></TextBlock>
+                    </section>
+                )}
+                <section className="career-role-card__application">
+                    {role.application.title && (
+                        <h4 className="career-role-card__section-title"><RichText value={role.application.title} /></h4>
+                    )}
+                    <TextBlock className="career-role-card__application-text">
+                        <RichText value={role.application.prefix} />
+                        <a href={`mailto:${role.application.email}`}>{role.application.email}</a>
+                    </TextBlock>
                 </section>
-                <TextBlock className="career-role-card__application">
-                    <RichText value={role.application.prefix} />
-                    <a href={`mailto:${role.application.email}`}>{role.application.email}</a>.
-                </TextBlock>
             </div>
         </article>
     );

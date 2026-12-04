@@ -31,48 +31,40 @@ export const careersPageContent = {
         postedLabel: "Posted",
         items: [
             {
-                slug: "experienced-immigration-paralegal",
-                title: "Experienced Immigration Paralegal",
-                details: ["Miami, FL · Remote", "Full-time", "Employment-based practice"],
+                slug: "immigration-case-manager",
+                title: "Immigration Case Manager",
+                details: ["Miami, FL", "Full-time", "40 hours per week", "Employment-based practice"],
                 overview: {
                     title: "The role",
                     description:
-                        "You'll work alongside a managing attorney, running an employment-based caseload end to end — assembling petitions, keeping filings on schedule, and making sure nothing slips between drafting and decision. This is a hands-on role for someone who already knows the work and wants to do it well, with real tools behind them."
+                        "Immigration Case Manager at Corvell Immigration LLC handles all legal paperwork and regulatory compliance for H-2A, H-2B and PERM labor certification cases. Reports to the Manager. No travel; supervises no one."
                 },
                 responsibilities: {
                     title: "What you'll do",
                     items: [
-                        "Prepare and assemble employment-based petitions — PERM, EB-2, EB-3, Schedule A, H-2B, and H-1B.",
-                        "Draft forms, support-letter shells, and exhibit indexes for attorney review.",
-                        "Track deadlines, priority dates, and case status across your caseload.",
-                        "Coordinate document collection with employers and beneficiaries.",
-                        "Support RFE, audit, and NOID responses.",
-                        "Keep case files current and accurate in the firm's system."
+                        "Handle all legal paperwork and regulatory compliance for H-2A, H-2B and PERM labor certification cases.",
+                        "Prepare DOL filings (ETA-9141, ETA-9142A, ETA-9142B, ETA-790/790A and ETA-9089) under DOL regulations.",
+                        "Draft job orders, recruitment advertisements and recruitment reports, and track filing and audit deadlines.",
+                        "Prepare legal evidence, supporting documents and drafts of petitions for DOL and USCIS, and hand them to the attorney for review and filing.",
+                        "Inform employer clients on required documents, processing times, H-2B cap and supplemental cap availability, and filing schedules."
                     ]
                 },
                 requirements: {
-                    title: "What we're looking for",
+                    title: "Minimum requirements",
                     items: [
-                        "3+ years as an immigration paralegal, with an employment-based focus preferred.",
-                        "Working knowledge of DOL (PERM) and USCIS processes and timelines.",
-                        "Strong organization and a genuine eye for detail — deadlines and exhibits are the job.",
-                        "Comfort working in case-management software and structured workflows.",
-                        "Clear, precise written English.",
-                        "Bonus: Spanish, Ukrainian, or Russian."
+                        "Master's degree in Law or a foreign equivalent degree.",
+                        "24 months of experience in any legal occupation. Experience may be gained in the U.S. or abroad."
                     ]
                 },
-                offer: {
-                    title: "What we offer",
-                    items: [
-                        "Direct mentorship from a managing attorney, not a training queue.",
-                        "Technology that removes the drudge work.",
-                        "Competitive salary, benefits, and a hybrid schedule.",
-                        "A focused practice where your expertise compounds."
-                    ]
+                worksite: {
+                    title: "Worksite",
+                    description:
+                        "Corvell Immigration LLC, 777 Brickell Ave, Suite 500, Miami, FL 33131 (Miami-Dade County)."
                 },
                 application: {
-                    prefix: "To apply, send your resume and a short note to ",
-                    email: "careers@corvellimmigration.com"
+                    title: "How to apply",
+                    prefix: "Send a résumé to Vladyslav Piddubniak at ",
+                    email: "vladyslav@corvellimmigration.com"
                 }
             }
         ],

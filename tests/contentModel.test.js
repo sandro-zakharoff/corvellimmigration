@@ -173,6 +173,19 @@ test("structured careers notes and contact form objects are not mistaken for ric
     assert.throws(() => validateBlocks([{ ...contact, details: {} }]), /details.labels/);
 });
 
+test("optional career sections stay optional and validate their shape when provided", () => {
+    const role = {
+        title: "Role", details: [], overview: {}, responsibilities: { items: [] },
+        requirements: { items: [] }, application: { email: "jobs@example.com" }
+    };
+    const careers = { type: "careers-roles", title: "Careers", note: { emphasis: "A note" }, items: [role] };
+
+    validateBlocks([careers]);
+    validateBlocks([{ ...careers, items: [{ ...role, offer: { items: ["Benefit"] }, worksite: { description: "Office" } }] }]);
+    assert.throws(() => validateBlocks([{ ...careers, items: [{ ...role, offer: {} }] }]), /items\[0\].offer.items/);
+    assert.throws(() => validateBlocks([{ ...careers, items: [{ ...role, worksite: "Office" }] }]), /items\[0\].worksite/);
+});
+
 test("full page sections remain top level while text sections accept nested flow blocks", () => {
     validateBlocks([
         { type: "content", blocks: [{ type: "timeline", items: [] }, { type: "section", blocks: [{ type: "paragraph", text: "Nested text" }] }] },
